@@ -187,23 +187,6 @@ public class IntroProvider : IIntroProvider
         return Enumerable.Empty<IntroInfo>();
     }
 
-    private void UpdateOptionsConfig(IEnumerable<BaseItem> libraryResults)
-    {
-        // Dictionary so we can use ContainsKey
-
-        if (LocalIntrosPlugin.Instance.Configuration.DefaultLocalVideos.Count + LocalIntrosPlugin.Instance.Configuration.StudioIntros.Count + LocalIntrosPlugin.Instance.Configuration.TagIntros.Count + LocalIntrosPlugin.Instance.Configuration.GenreIntros.Count == 0)
-        {
-            LocalIntrosPlugin.Instance.Configuration.DefaultLocalVideos.Add(libraryResults.First().Id);
-        }
-        //And then to the List as we need for saving. (XML can't serialize Dictionaries..)
-        LocalIntrosPlugin.Instance.Configuration.DetectedLocalVideos = libraryResults.Select(x => new IntroVideo{
-            ItemId = x.Id,
-            Name = x.Name
-        }).OrderBy(i => i.Name).ToList();
-        LocalIntrosPlugin.Instance.SaveConfiguration();
-    }
-
-
     private Dictionary<Guid, BaseItem> RetrieveIntroLibrary() =>
         LocalIntrosPlugin.LibraryManager.GetItemsResult(new InternalItemsQuery
         {

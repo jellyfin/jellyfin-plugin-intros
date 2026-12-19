@@ -228,7 +228,13 @@ public class LocalIntrosController : ControllerBase
         CleanList(LocalIntrosPlugin.Instance.Configuration.PremiereDateIntros, validIds);
 
         logger.LogTrace($"Checking to see if there are any configured videos...");
-        if (LocalIntrosPlugin.Instance.Configuration.DefaultLocalVideos.Count + LocalIntrosPlugin.Instance.Configuration.StudioIntros.Count + LocalIntrosPlugin.Instance.Configuration.TagIntros.Count + LocalIntrosPlugin.Instance.Configuration.GenreIntros.Count == 0)
+        var config = LocalIntrosPlugin.Instance.Configuration;
+        // Date rules are left out on purpose: they only match inside their window, so
+        // without a default no intro would play the rest of the time.
+        var configuredCount = config.DefaultLocalVideos.Count + config.StudioIntros.Count + config.TagIntros.Count
+            + config.GenreIntros.Count;
+        // An empty intro folder leaves nothing to fall back to.
+        if (configuredCount == 0 && libraryResults.Any())
         {
             logger.LogInformation($"No configured videos found, adding first video to default.");
             LocalIntrosPlugin.Instance.Configuration.DefaultLocalVideos.Add(libraryResults.First().Id);

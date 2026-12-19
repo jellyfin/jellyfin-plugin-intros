@@ -35,6 +35,11 @@ namespace Jellyfin.Plugin.LocalIntros
                 Name = Name,
                 EmbeddedResourcePath = GetType().Namespace + ".Configuration.config.html"
             };
+            yield return new PluginPageInfo
+            {
+                Name = "localintrosjs",
+                EmbeddedResourcePath = GetType().Namespace + ".Configuration.config.js"
+            };
         }
     }
 }
