@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <!-- Compile async methods to runtime-async instead of compiler-generated state machines -->
+    <Features>$(Features);runtime-async=on</Features>
+  </PropertyGroup>
+</Project>
